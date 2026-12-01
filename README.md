@@ -11,9 +11,9 @@ Lean checks the proof by reducing the arithmetic expression: `0 % 2` is definiti
 
 ## Project layout
 
-- `Zeroiseven/Proof.lean` contains the theorem and the string used by the example executable.
+- `Zeroiseven/Proof.lean` contains the theorem.
 - `Zeroiseven.lean` is the library's root module and imports the proof.
-- `Main.lean` is a small executable that prints `Hello, even zero!`.
+- `Main.lean` computes the remainder and explains the theorem.
 - `lean-toolchain` specifies the Lean version, and `lakefile.toml` defines the Lake targets.
 
 ## Build and run
@@ -25,3 +25,13 @@ lake build              # Build the default executable target
 lake build Zeroiseven   # Build the library
 lake exe zeroiseven     # Run the example executable
 ```
+
+The executable prints the computed remainder and describes the theorem:
+
+```text
+0 % 2 = 0
+Therefore, zero is even: its remainder upon division by two is zero.
+Lean checked zero_is_even : (0 : Nat) % 2 = 0 at compile time, using rfl.
+```
+
+The theorem is checked when Lean compiles the imported proof module; the executable does not check the proof again at runtime.
