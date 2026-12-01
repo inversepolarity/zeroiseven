@@ -1,0 +1,1 @@
+def zero := "even zero"
