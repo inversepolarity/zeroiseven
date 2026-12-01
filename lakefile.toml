@@ -1,0 +1,10 @@
+name = "zeroiseven"
+version = "0.1.0"
+defaultTargets = ["zeroiseven"]
+
+[[lean_lib]]
+name = "Zeroiseven"
+
+[[lean_exe]]
+name = "zeroiseven"
+root = "Main"
